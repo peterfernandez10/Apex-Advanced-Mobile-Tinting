@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Advanced Mobile Tinting | Premium Tinting. Delivered to You.</title>
+<meta name="description" content="Automotive, residential & commercial window tinting — professionally installed wherever you are. Serving Central Arkansas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#07090b;
+  --void-2:#0d1114;
+  --void-3:#121820;
+  --panel:#0f1418;
+  --line:rgba(180,196,212,0.14);
+  --blue:#0072ff;
+  --blue-2:#22b6ff;
+  --blue-glow:rgba(34,182,255,0.35);
+  --silver:#aab6c2;
+  --silver-bright:#e7ecf1;
+  --white:#f5f8fb;
+  --red:#e2222e;
+  --off:#f4f6f8;
+  --off-2:#e7ebee;
+  --ink:#0a0d10;
+  --radius:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--blue-2);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+  font-weight:500;
+}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--blue-2);display:block;}
+h1,h2,h3,h4{
+  font-family:'Unbounded',sans-serif;
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;}
+@media(max-width:860px){.wrap{padding:0 22px;}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,.8,.3,1), transform .8s cubic-bezier(.16,.8,.3,1);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.08s;}
+.reveal-d2{transition-delay:.16s;}
+.reveal-d3{transition-delay:.24s;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* ---------- nav ---------- */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 40px;
+  transition:background .4s ease, padding .4s ease, border-color .4s ease;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  background:rgba(7,9,11,0.86);
+  backdrop-filter:blur(14px);
+  padding:12px 40px;
+  border-bottom:1px solid var(--line);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;transition:height .4s ease;}
+#nav.scrolled .nav-logo img{height:40px;}
+.nav-logo .lt{font-family:'Unbounded',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.02em;line-height:1.15;}
+.nav-logo .lt span{display:block;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--silver);letter-spacing:0.14em;font-weight:400;}
+.nav-links{display:flex;align-items:center;gap:38px;}
+.nav-links a{
+  font-size:0.82rem;letter-spacing:0.04em;text-transform:uppercase;
+  font-weight:600;color:var(--silver-bright);position:relative;padding:4px 0;
+}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--blue-2);transition:width .3s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-call{
+  display:flex;align-items:center;gap:9px;
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:0.85rem;
+  border:1px solid var(--line);padding:10px 18px;border-radius:2px;
+  transition:border-color .3s ease, background .3s ease;
+}
+.nav-call:hover{border-color:var(--blue-2);background:rgba(34,182,255,0.08);}
+.nav-call svg{width:15px;height:15px;stroke:var(--blue-2);}
+.burger{display:none;flex-direction:column;gap:5px;width:26px;z-index:210;}
+.burger span{height:2px;background:var(--white);display:block;transition:transform .3s ease, opacity .3s ease;}
+.mobile-menu{
+  position:fixed;inset:0;background:var(--void);z-index:190;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;
+  padding:0 40px;
+  transform:translateX(100%);transition:transform .5s cubic-bezier(.16,.8,.3,1);
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:'Unbounded',sans-serif;font-size:2rem;font-weight:700;}
+@media(max-width:900px){
+  #nav{padding:16px 22px;}
+  .nav-links, .nav-call{display:none;}
+  .burger{display:flex;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  clip-path:polygon(0 0,100% 0,100% 92%,0 100%);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 30%;
+  transform:scale(1.08);
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(6,8,10,0.55) 0%, rgba(6,8,10,0.35) 32%, rgba(7,9,11,0.55) 68%, rgba(7,9,11,0.98) 100%),
+    linear-gradient(100deg, rgba(0,55,110,0.35) 0%, transparent 45%);
+}
+.hero-tint-sweep{
+  position:absolute;inset:0;background:linear-gradient(120deg, rgba(6,10,14,0.05), rgba(0,113,255,0.55) 45%, rgba(6,10,14,0.05));
+  transform:translateX(-120%);
+  animation:sweep 2.4s 0.4s cubic-bezier(.6,0,.2,1) forwards;
+  mix-blend-mode:overlay;
+}
+@keyframes sweep{to{transform:translateX(120%);}}
+.hero-inner{position:relative;z-index:5;width:100%;padding:0 40px 108px;max-width:1320px;margin:0 auto;}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.24em;text-transform:uppercase;
+  color:var(--blue-2);margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow .dot{width:7px;height:7px;background:var(--blue-2);border-radius:50%;box-shadow:0 0 14px var(--blue-2);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{
+  font-size:clamp(2.6rem,6.4vw,5.6rem);
+  color:var(--white);
+  max-width:16ch;
+  text-shadow:0 2px 40px rgba(0,0,0,0.4);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--blue-2),var(--blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{
+  font-size:1.15rem;color:var(--silver-bright);max-width:44ch;margin:26px 0 40px;line-height:1.6;font-weight:400;
+}
+.hero-ctas{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:17px 34px;font-family:'Unbounded',sans-serif;font-weight:600;font-size:0.86rem;
+  letter-spacing:0.02em;border-radius:2px;overflow:hidden;
+  transition:transform .25s ease;
+}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset, 0 12px 30px -10px rgba(0,113,255,0.6);}
+.btn-primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,0.12) inset, 0 16px 40px -8px rgba(0,113,255,0.8);}
+.btn-ghost{border:1px solid rgba(255,255,255,0.28);color:var(--white);}
+.btn-ghost:hover{border-color:var(--blue-2);background:rgba(34,182,255,0.08);}
+.hero-scroll{
+  position:absolute;bottom:34px;right:40px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--silver);text-transform:uppercase;
+}
+.hero-scroll .line{width:1px;height:44px;background:linear-gradient(var(--blue-2),transparent);animation:scrolldown 1.8s infinite;}
+@keyframes scrolldown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(6px);}}
+@media(max-width:900px){.hero-scroll{display:none;}}
+
+/* ---------- marquee trust strip ---------- */
+.trust-strip{
+  background:var(--void-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;margin-top:-1px;
+}
+.marquee{display:inline-flex;animation:marquee 32s linear infinite;}
+.marquee span{
+  font-family:'JetBrains Mono',monospace;font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--silver);padding:0 28px;display:inline-flex;align-items:center;gap:28px;
+}
+.marquee span::after{content:'◆';color:var(--blue-2);font-size:0.6rem;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- section shell ---------- */
+section{position:relative;}
+.section-pad{padding:130px 0;}
+@media(max-width:860px){.section-pad{padding:88px 0;}}
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--white);}
+.section-head p{color:var(--silver);font-size:1.05rem;line-height:1.65;margin-top:20px;max-width:56ch;}
+.on-light .section-head h2{color:var(--ink);}
+.on-light .section-head p{color:#48525c;}
+.on-light .eyebrow{color:var(--blue);}
+.on-light .eyebrow::before{background:var(--blue);}
+
+/* ---------- service rows (automotive/residential/commercial) ---------- */
+.svc{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;
+  border-top:1px solid var(--line);
+}
+.svc:last-child{border-bottom:1px solid var(--line);}
+.svc-media{position:relative;overflow:hidden;min-height:480px;}
+.svc-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.02);transition:transform .8s ease;}
+.svc:hover .svc-media img{transform:scale(1.09);}
+.svc-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%, rgba(0,0,0,0.5));}
+.svc-tag{
+  position:absolute;top:26px;left:26px;z-index:2;
+  font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  background:rgba(7,9,11,0.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.18);
+  padding:9px 14px;color:var(--blue-2);
+}
+.svc-num{
+  position:absolute;bottom:26px;left:26px;z-index:2;font-family:'Unbounded',sans-serif;font-weight:800;
+  font-size:3.4rem;color:rgba(255,255,255,0.85);text-shadow:0 4px 24px rgba(0,0,0,0.6);
+}
+.svc-copy{padding:70px 60px;display:flex;flex-direction:column;justify-content:center;background:var(--void-2);}
+.svc-copy h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-bottom:20px;}
+.svc-copy p{color:var(--silver);line-height:1.7;font-size:1.02rem;margin-bottom:28px;max-width:44ch;}
+.svc-list{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.svc-list li{list-style:none;display:flex;align-items:center;gap:12px;font-size:0.93rem;color:var(--silver-bright);}
+.svc-list li svg{width:16px;height:16px;stroke:var(--blue-2);flex-shrink:0;}
+.svc.reverse{direction:rtl;}
+.svc.reverse > *{direction:ltr;}
+@media(max-width:900px){
+  .svc,.svc.reverse{grid-template-columns:1fr;direction:ltr;}
+  .svc-media{min-height:340px;}
+  .svc-copy{padding:48px 26px;}
+}
+
+/* ---------- tint line signature interactive ---------- */
+.tintline-sec{background:var(--void);padding:130px 0;}
+.tl-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;}
+@media(max-width:960px){.tl-grid{grid-template-columns:1fr;gap:40px;}}
+.tl-frame{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);
+  cursor:ew-resize;user-select:none;background:#000;
+}
+.tl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.tl-after{filter:saturate(1.05) brightness(0.62) contrast(1.08);}
+.tl-before-wrap{position:absolute;inset:0;overflow:hidden;}
+.tl-before-wrap img{filter:saturate(0.95) brightness(1.02);}
+.tl-handle{
+  position:absolute;top:0;bottom:0;width:2px;background:var(--blue-2);
+  box-shadow:0 0 24px var(--blue-glow);left:50%;transform:translateX(-50%);
+}
+.tl-handle .grip{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,113,255,0.5);
+}
+.tl-handle .grip svg{width:20px;height:20px;stroke:#fff;}
+.tl-readout{
+  position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--white);z-index:3;
+}
+.tl-readout span{background:rgba(6,8,10,0.6);backdrop-filter:blur(4px);padding:7px 11px;border:1px solid rgba(255,255,255,0.14);}
+.tl-readout .vlt{color:var(--blue-2);font-weight:600;}
+.tl-labels{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;z-index:3;}
+.tl-labels span{
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  background:rgba(6,8,10,0.55);padding:6px 10px;border:1px solid rgba(255,255,255,0.14);color:var(--silver-bright);
+}
+.tl-copy h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:22px;}
+.tl-copy p{color:var(--silver);line-height:1.7;font-size:1.02rem;margin-bottom:20px;max-width:50ch;}
+.tl-hint{
+  display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;color:var(--blue-2);letter-spacing:0.05em;margin-top:8px;
+}
+
+/* ---------- why tint cards ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.why-card{
+  background:var(--void-2);padding:44px 34px;transition:background .35s ease, transform .35s ease;
+  position:relative;overflow:hidden;
+}
+.why-card:hover{background:var(--void-3);}
+.why-card::before{
+  content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--blue-2);transition:width .4s ease;
+}
+.why-card:hover::before{width:100%;}
+.why-icon{width:48px;height:48px;margin-bottom:26px;color:var(--blue-2);}
+.why-icon svg{width:100%;height:100%;stroke-width:1.4;}
+.why-card h4{font-size:1.15rem;color:var(--white);margin-bottom:12px;font-weight:700;}
+.why-card p{color:var(--silver);font-size:0.92rem;line-height:1.6;}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+/* ---------- choose your tint ---------- */
+.choose-sec{background:var(--off);color:var(--ink);padding:130px 0;position:relative;}
+.choose-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+@media(max-width:960px){.choose-grid{grid-template-columns:1fr;gap:50px;}}
+.pane-stage{
+  position:relative;aspect-ratio:16/11;border-radius:4px;overflow:hidden;
+  background:linear-gradient(160deg,#1a1f24,#0c0f12);
+  border:1px solid rgba(0,0,0,0.08);
+}
+.pane-car{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05);}
+.pane-glass{
+  position:absolute;top:8%;left:10%;width:80%;height:46%;
+  border-radius:6px;transition:background .5s ease, backdrop-filter .5s ease;
+  border:1px solid rgba(255,255,255,0.25);
+}
+.pane-readout{
+  position:absolute;bottom:16px;left:16px;background:rgba(6,8,10,0.7);backdrop-filter:blur(6px);
+  padding:12px 18px;font-family:'JetBrains Mono',monospace;color:#fff;font-size:0.8rem;letter-spacing:0.04em;
+}
+.pane-readout .big{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:800;color:var(--blue-2);display:block;margin-top:2px;}
+.shade-picker{display:flex;gap:10px;margin:34px 0 26px;flex-wrap:wrap;}
+.shade-btn{
+  width:56px;height:56px;border-radius:50%;border:2px solid rgba(10,13,16,0.15);
+  display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;font-weight:600;transition:transform .25s ease, border-color .25s ease;color:#0a0d10;
+}
+.shade-btn:hover{transform:translateY(-3px);}
+.shade-btn.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,255,0.18);}
+.choose-copy h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:20px;}
+.choose-copy > p{color:#4a545e;line-height:1.7;font-size:1.02rem;max-width:50ch;margin-bottom:8px;}
+.shade-desc{font-size:0.95rem;color:#333c45;line-height:1.6;min-height:48px;max-width:48ch;}
+
+/* ---------- mobile advantage ---------- */
+.mobile-sec{background:var(--void);padding:130px 0;overflow:hidden;}
+.mob-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+@media(max-width:960px){.mob-grid{grid-template-columns:1fr;gap:50px;}}
+.mob-copy h2{font-size:clamp(2.1rem,4vw,3.4rem);margin-bottom:22px;}
+.mob-copy h2 em{font-style:normal;color:var(--blue-2);}
+.mob-copy p{color:var(--silver);line-height:1.7;font-size:1.03rem;max-width:50ch;margin-bottom:34px;}
+.mob-steps{display:flex;flex-direction:column;gap:0;}
+.mob-step{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--line);}
+.mob-step:last-child{border-bottom:1px solid var(--line);}
+.mob-step .n{font-family:'JetBrains Mono',monospace;color:var(--blue-2);font-size:0.85rem;padding-top:2px;}
+.mob-step h5{font-size:1.02rem;margin-bottom:6px;font-weight:700;font-family:'Unbounded',sans-serif;}
+.mob-step p{color:var(--silver);font-size:0.9rem;margin:0;max-width:none;}
+.mob-graphic{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
+.mob-graphic svg{width:100%;height:100%;}
+.route-dash{stroke-dasharray:8 10;animation:dash 3.2s linear infinite;}
+@keyframes dash{to{stroke-dashoffset:-180;}}
+.pin-pulse{animation:pinpulse 2.4s ease-in-out infinite;}
+@keyframes pinpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+
+/* ---------- gallery strip ---------- */
+.gallery-sec{padding:100px 0;background:var(--void-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.gallery-strip{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
+.gallery-strip::-webkit-scrollbar{display:none;}
+.gallery-strip .g-item{flex:0 0 auto;width:300px;height:380px;position:relative;overflow:hidden;}
+.gallery-strip .g-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.15) contrast(1.05);transition:filter .4s ease, transform .5s ease;}
+.gallery-strip .g-item:hover img{filter:grayscale(0) contrast(1.1);transform:scale(1.06);}
+.g-item .g-cap{
+  position:absolute;bottom:0;left:0;right:0;padding:16px 18px;
+  background:linear-gradient(0deg,rgba(0,0,0,0.75),transparent);
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#fff;
+}
+
+/* ---------- stats ---------- */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stat{padding:54px 30px;text-align:center;border-left:1px solid var(--line);}
+.stat:first-child{border-left:none;}
+.stat .num{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,2.8rem);color:var(--blue-2);}
+.stat .lbl{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--silver);margin-top:8px;}
+@media(max-width:760px){.stats-row{grid-template-columns:1fr 1fr;}.stat{border-left:1px solid var(--line);}}
+
+/* ---------- testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.testi-card{background:var(--void-2);padding:40px 36px;display:flex;flex-direction:column;}
+.testi-stars{color:var(--blue-2);letter-spacing:3px;font-size:0.9rem;margin-bottom:20px;}
+.testi-card p.quote{color:var(--silver-bright);font-size:1rem;line-height:1.7;margin-bottom:26px;flex:1;}
+.testi-who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px;}
+.testi-badge{
+  width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-2));
+  display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:0.8rem;color:#fff;
+}
+.testi-who .name{font-size:0.88rem;font-weight:600;}
+.testi-who .svc{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--silver);letter-spacing:0.06em;text-transform:uppercase;}
+@media(max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+
+/* ---------- service area ---------- */
+.area-sec{background:var(--void);padding:120px 0;border-top:1px solid var(--line);}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+@media(max-width:960px){.area-grid{grid-template-columns:1fr;gap:40px;}}
+.area-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.area-chip{
+  font-family:'JetBrains Mono',monospace;font-size:0.78rem;padding:10px 16px;border:1px solid var(--line);
+  color:var(--silver-bright);letter-spacing:0.02em;
+}
+.radar-wrap{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto;}
+.radar-wrap svg{width:100%;height:100%;}
+.radar-sweep{transform-origin:center;animation:radar 4s linear infinite;}
+@keyframes radar{to{transform:rotate(360deg);}}
+
+/* ---------- FAQ ---------- */
+.faq-sec{background:var(--void-2);padding:120px 0;border-top:1px solid var(--line);}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;text-align:left;padding:26px 0;display:flex;justify-content:space-between;align-items:center;
+  font-family:'Unbounded',sans-serif;font-weight:600;font-size:1.02rem;color:var(--white);gap:20px;
+}
+.faq-q .plus{width:22px;height:22px;position:relative;flex-shrink:0;}
+.faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--blue-2);top:50%;left:50%;transform:translate(-50%,-50%);}
+.faq-q .plus::before{width:14px;height:2px;}
+.faq-q .plus::after{width:2px;height:14px;transition:transform .3s ease;}
+.faq-item.open .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-a p{color:var(--silver);font-size:0.95rem;line-height:1.7;padding-bottom:26px;max-width:70ch;}
+
+/* ---------- quote form ---------- */
+.quote-sec{background:var(--off);color:var(--ink);padding:130px 0;}
+.quote-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;}
+@media(max-width:960px){.quote-grid{grid-template-columns:1fr;gap:50px;}}
+.quote-copy h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:20px;}
+.quote-copy p{color:#4a545e;line-height:1.7;font-size:1.02rem;max-width:46ch;margin-bottom:30px;}
+.quote-perk{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;}
+.quote-perk svg{width:18px;height:18px;stroke:var(--blue);flex-shrink:0;margin-top:2px;}
+.quote-perk p{margin:0;font-size:0.92rem;color:#333c45;max-width:none;}
+.form-card{background:#fff;border:1px solid rgba(10,13,16,0.08);padding:44px;box-shadow:0 30px 70px -30px rgba(10,13,16,0.25);}
+.field{margin-bottom:20px;}
+.field label{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#5a6470;margin-bottom:8px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 16px;border:1px solid #d7dde2;background:#fafbfc;font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--ink);
+  transition:border-color .25s ease, background .25s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:520px){.field-row{grid-template-columns:1fr;}}
+.form-submit{width:100%;margin-top:6px;justify-content:center;}
+.form-success{display:none;text-align:center;padding:40px 10px;}
+.form-success.show{display:block;}
+.form-success svg{width:52px;height:52px;stroke:var(--blue);margin:0 auto 18px;}
+.form-success h4{font-family:'Unbounded',sans-serif;font-size:1.3rem;margin-bottom:10px;}
+.form-success p{color:#4a545e;}
+
+/* ---------- final cta ---------- */
+.final-cta{position:relative;min-height:76vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.final-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
+.final-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(6,8,10,0.35), rgba(6,8,10,0.92) 78%);}
+.final-inner{position:relative;z-index:3;max-width:760px;padding:0 30px;}
+.final-inner .eyebrow{justify-content:center;}
+.final-inner .eyebrow::before{display:none;}
+.final-inner h2{font-size:clamp(2.4rem,6vw,4.6rem);color:#fff;margin-bottom:24px;}
+.final-inner p{color:var(--silver-bright);font-size:1.1rem;margin-bottom:40px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.6;}
+.final-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--ink);border-top:1px solid var(--line);
+  clip-path:polygon(0 3%,100% 0,100% 100%,0 100%);
+  padding-top:70px;
+}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;}
+@media(max-width:860px){.foot-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.foot-top{grid-template-columns:1fr;}}
+.foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.foot-brand img{height:56px;}
+.foot-brand .lt{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1rem;}
+.foot-brand .lt span{display:block;font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--silver);letter-spacing:0.14em;}
+.foot-desc{color:var(--silver);font-size:0.9rem;line-height:1.7;max-width:34ch;margin-bottom:22px;}
+.foot-social{display:flex;gap:12px;}
+.foot-social a{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .25s ease,background .25s ease;}
+.foot-social a:hover{border-color:var(--blue-2);background:rgba(34,182,255,0.08);}
+.foot-social svg{width:16px;height:16px;stroke:var(--silver-bright);}
+.foot-col h6{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-2);margin-bottom:20px;}
+.foot-col a,.foot-col p{display:block;color:var(--silver);font-size:0.9rem;margin-bottom:13px;line-height:1.5;}
+.foot-col a:hover{color:var(--white);}
+.foot-bottom{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--silver);letter-spacing:0.04em;}
+
+/* ---------- magnetic ---------- */
+.magnetic{will-change:transform;}
+
+/* ---------- misc ---------- */
+::selection{background:var(--blue);color:#fff;}
+.grid-noise{position:absolute;inset:0;pointer-events:none;opacity:0.035;background-image:linear-gradient(var(--white) 1px, transparent 1px),linear-gradient(90deg, var(--white) 1px, transparent 1px);background-size:52px 52px;}
+</style>
+</head>
+<body>
+
+<div class="grid-noise" style="position:fixed;z-index:1;"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="nav-logo">
+    <img style="display: block;-webkit-user-select: none;margin: auto;cursor: zoom-in;background-color: hsl(0, 0%, 90%);transition: background-color 300ms;" src="file:///C:/Users/pc/Downloads/763756089_1194482142877972_3220804861320090659_n.jpg" width="398" height="347">
+  </a>
+  <div class="nav-links">
+    <a href="#automotive">Automotive</a>
+    <a href="#residential">Residential</a>
+    <a href="#commercial">Commercial</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="tel:5012469885" class="nav-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    501-246-9885
+  </a>
+  <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#automotive">Automotive</a>
+  <a href="#residential">Residential</a>
+  <a href="#commercial">Commercial</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#faq">FAQ</a>
+  <a href="tel:5012469885" class="mono" style="font-size:1.1rem;color:var(--blue-2);">501-246-9885</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1597849428022-92605a5e5309?auto=format&fit=crop&w=2400&q=80');"></div>
+  <div class="hero-tint-sweep"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="dot"></span> Mobile Window Tinting &middot; Central Arkansas</div>
+    <h1>Premium Tinting. <em>Delivered</em> to You.</h1>
+    <p class="sub">Advanced window tinting for your vehicle, home, or business — professionally installed wherever you are.</p>
+    <div class="hero-ctas">
+      <a href="#quote" class="btn btn-primary magnetic">Get a Free Quote</a>
+      <a href="#services" class="btn btn-ghost magnetic">Explore Our Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<div class="trust-strip">
+  <div class="marquee" id="marquee">
+    <span>Professional Service</span><span>Mobile Convenience</span><span>Automotive</span><span>Residential</span><span>Commercial</span>
+    <span>Professional Service</span><span>Mobile Convenience</span><span>Automotive</span><span>Residential</span><span>Commercial</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap section-pad" style="padding-bottom:0;">
+    <div class="eyebrow reveal">What We Tint</div>
+    <div class="section-head reveal">
+      <h2>Precision Installation.<br>Premium Results.</h2>
+      <p>One crew, three specialties — automotive, residential, and commercial film, installed at your location with dealer-grade precision.</p>
+    </div>
+  </div>
+
+  <article class="svc reveal" id="automotive">
+    <div class="svc-media">
+      <img src="https://images.unsplash.com/photo-1619795080853-88b800fc4339?auto=format&fit=crop&w=1600&q=80" alt="Silver BMW M3 coupe with tinted windows parked in a dramatic garage">
+      <span class="svc-tag">01 &middot; Vehicle Film</span>
+      <span class="svc-num">01</span>
+    </div>
+    <div class="svc-copy">
+      <h3>Automotive</h3>
+      <p>Luxury cars, trucks, SUVs, and daily drivers — tinted with ceramic and carbon films that block heat without knocking out radio or GPS signal.</p>
+      <ul class="svc-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ceramic, carbon &amp; ceramic-hybrid film</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every legal shade, DOT-compliant</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windshield &amp; sunroof strips available</li>
+      </ul>
+      <a href="#quote" class="btn btn-primary magnetic" style="align-self:flex-start;">Quote My Vehicle</a>
+    </div>
+  </article>
+
+  <article class="svc reverse reveal" id="residential">
+    <div class="svc-media">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80" alt="Modern white concrete home with large glass windows">
+      <span class="svc-tag">02 &middot; Home Film</span>
+      <span class="svc-num">02</span>
+    </div>
+    <div class="svc-copy">
+      <h3>Residential</h3>
+      <p>Floor-to-ceiling glass, sunrooms, and patio doors — tinted for privacy and comfort without darkening the room or blocking the view.</p>
+      <ul class="svc-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cuts glare &amp; up to 99% of UV rays</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lowers cooling costs in summer</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Decorative &amp; privacy film options</li>
+      </ul>
+      <a href="#quote" class="btn btn-primary magnetic" style="align-self:flex-start;">Quote My Home</a>
+    </div>
+  </article>
+
+  <article class="svc reveal" id="commercial">
+    <div class="svc-media">
+      <img src="https://images.unsplash.com/photo-1745015446589-7ee6f702d8c1?auto=format&fit=crop&w=1600&q=80" alt="Modern glass facade office building with reflective blue panels">
+      <span class="svc-tag">03 &middot; Building Film</span>
+      <span class="svc-num">03</span>
+    </div>
+    <div class="svc-copy">
+      <h3>Commercial</h3>
+      <p>Storefronts and office towers — tinted to sharpen the brand out front while cutting solar load and glare on the inside.</p>
+      <ul class="svc-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>After-hours install, zero downtime</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-graffiti &amp; safety film options</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Multi-unit &amp; fleet pricing</li>
+      </ul>
+      <a href="#quote" class="btn btn-primary magnetic" style="align-self:flex-start;">Quote My Building</a>
+    </div>
+  </article>
+</section>
+
+<!-- TINT LINE SIGNATURE INTERACTIVE -->
+<section class="tintline-sec">
+  <div class="wrap">
+    <div class="tl-grid">
+      <div class="tl-frame reveal" id="tlFrame">
+        <img class="tl-after" src="https://images.unsplash.com/photo-1592483955472-7dff4ef1df92?auto=format&fit=crop&w=1400&q=80" alt="Vehicle after window tint installation, darkened glass">
+        <div class="tl-before-wrap" id="tlBeforeWrap">
+          <img src="https://images.unsplash.com/photo-1592483955472-7dff4ef1df92?auto=format&fit=crop&w=1400&q=80" alt="Same vehicle before window tint, clear untinted glass" style="filter:brightness(1.35) saturate(0.9) contrast(0.95);">
+        </div>
+        <div class="tl-labels"><span>Before</span><span>After</span></div>
+        <div class="tl-handle" id="tlHandle"><div class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/><path d="m15 18-6-6 6-6" transform="translate(0,0)"/></svg></div></div>
+        <div class="tl-readout"><span>Drag to compare</span><span class="vlt" id="tlVlt">VLT 50%</span></div>
+      </div>
+      <div class="tl-copy reveal reveal-d1">
+        <div class="eyebrow">The Tint Line</div>
+        <h2>See the line where glare stops and comfort starts.</h2>
+        <p>Every install has a moment where clear glass becomes film — the edge our techs trim by hand at your curb. Drag the line below to see what that edge actually looks like on a real install.</p>
+        <p class="tl-hint">↔ Drag anywhere on the frame</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TINT -->
+<section class="section-pad" style="background:var(--void-2);border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow reveal">Why Tint</div>
+    <div class="section-head reveal">
+      <h2>Six reasons it's not just about looks.</h2>
+      <p>Film does real, measurable work — most customers notice the cabin temperature drop before they notice the shade.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+        <h4>UV Protection</h4>
+        <p>Blocks up to 99% of harmful UV rays — protecting skin on the road and fabric inside the home.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h4>Heat Reduction</h4>
+        <p>Rejects solar heat before it builds up, keeping cabins and rooms noticeably cooler in Arkansas summers.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l14 8M19 8 5 16"/></svg></div>
+        <h4>Glare Reduction</h4>
+        <p>Cuts blinding sun and headlight glare for safer driving and screens that are actually visible indoors.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" opacity=".35"/><path d="M2 5l20 14"/></svg></div>
+        <h4>Privacy</h4>
+        <p>Keeps valuables and interiors out of view from the street, without giving up your own visibility out.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h4>Interior Protection</h4>
+        <p>Slows the fading and cracking UV causes to leather, upholstery, flooring, and furniture over time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h4>Enhanced Appearance</h4>
+        <p>A clean, factory-tint finish that sharpens a vehicle's lines or a building's facade instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHOOSE YOUR TINT -->
+<section class="choose-sec">
+  <div class="wrap">
+    <div class="choose-grid">
+      <div class="reveal">
+        <div class="pane-stage" id="paneStage">
+          <div class="pane-car" style="background-image:url('https://images.unsplash.com/photo-1613214150132-9606e332d68e?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="pane-glass" id="paneGlass"></div>
+          <div class="pane-readout">Visible Light Transmission<span class="big" id="paneVlt">35% VLT</span></div>
+        </div>
+      </div>
+      <div class="choose-copy reveal reveal-d1">
+        <div class="eyebrow">Choose Your Tint</div>
+        <h2>Every shade, previewed before we ever touch your glass.</h2>
+        <p>Film is graded by VLT — the percentage of visible light that passes through. Lower numbers mean darker glass. Tap a shade to preview it.</p>
+        <div class="shade-picker" id="shadePicker">
+          <button class="shade-btn active" data-vlt="70" style="background:rgba(180,205,225,0.85);">70%</button>
+          <button class="shade-btn" data-vlt="50" style="background:rgba(140,170,195,0.72);color:#fff;">50%</button>
+          <button class="shade-btn" data-vlt="35" style="background:rgba(90,115,140,0.62);color:#fff;">35%</button>
+          <button class="shade-btn" data-vlt="20" style="background:rgba(45,60,75,0.55);color:#fff;">20%</button>
+          <button class="shade-btn" data-vlt="5" style="background:rgba(10,14,18,0.62);color:#fff;">5%</button>
+        </div>
+        <p class="shade-desc" id="shadeDesc">70% VLT — a light, factory-style tint. Subtle UV and heat protection while keeping glass nearly clear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE ADVANTAGE -->
+<section class="mobile-sec">
+  <div class="wrap">
+    <div class="mob-grid">
+      <div class="mob-copy reveal">
+        <div class="eyebrow">The Mobile Advantage</div>
+        <h2>We Come <em>To You.</em></h2>
+        <p>No shop, no waiting room, no lost afternoon. Our fully-equipped van sets up in your driveway, office lot, or loading dock and installs on-site — start to finish.</p>
+        <div class="mob-steps">
+          <div class="mob-step"><span class="n mono">01</span><div><h5>Book your window</h5><p>Pick a time that works — evenings and weekends available.</p></div></div>
+          <div class="mob-step"><span class="n mono">02</span><div><h5>We roll up ready</h5><p>Climate-controlled van, full film inventory, zero setup time on your end.</p></div></div>
+          <div class="mob-step"><span class="n mono">03</span><div><h5>Install on location</h5><p>Home, office, or driveway — most vehicles are done in under 2 hours.</p></div></div>
+          <div class="mob-step"><span class="n mono">04</span><div><h5>Drive away tinted</h5><p>Care instructions included, warranty on file — that's it.</p></div></div>
+        </div>
+      </div>
+      <div class="mob-graphic reveal reveal-d1">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="170" stroke="var(--line)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="120" stroke="var(--line)" stroke-width="1"/>
+          <path class="route-dash" d="M70 300 C 120 200, 180 220, 200 200 S 280 130, 330 100" stroke="#22b6ff" stroke-width="2" fill="none"/>
+          <circle cx="70" cy="300" r="7" fill="#0d1114" stroke="#aab6c2" stroke-width="1.5"/>
+          <g class="pin-pulse" style="transform-origin:330px 100px;">
+            <circle cx="330" cy="100" r="16" fill="#0072ff" opacity="0.18"/>
+            <circle cx="330" cy="100" r="9" fill="#0072ff"/>
+            <circle cx="330" cy="100" r="3" fill="#fff"/>
+          </g>
+          <g transform="translate(150,175)">
+            <rect x="0" y="20" width="100" height="45" rx="4" fill="#121820" stroke="#22b6ff" stroke-width="1.5"/>
+            <path d="M100 30 h22 l14 18 v17 h-36 Z" fill="#121820" stroke="#22b6ff" stroke-width="1.5"/>
+            <circle cx="22" cy="68" r="9" fill="#07090b" stroke="#aab6c2" stroke-width="1.5"/>
+            <circle cx="112" cy="68" r="9" fill="#07090b" stroke="#aab6c2" stroke-width="1.5"/>
+            <rect x="10" y="30" width="24" height="14" fill="#22b6ff" opacity="0.5"/>
+            <rect x="108" y="36" width="12" height="10" fill="#22b6ff" opacity="0.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="wrap"><div class="stats-row reveal">
+  <div class="stat"><div class="num" data-count="2500">0</div><div class="lbl">Vehicles Tinted</div></div>
+  <div class="stat"><div class="num" data-count="99">0</div><div class="lbl">% UV Blocked</div></div>
+  <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Hr Avg Install</div></div>
+  <div class="stat"><div class="num" data-count="7">0</div><div class="lbl">Days a Week Mobile</div></div>
+</div></div>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="eyebrow reveal">Recent Installs</div>
+    <div class="section-head reveal" style="margin-bottom:44px;">
+      <h2>Automotive, residential, commercial — same precision.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gallery-strip reveal">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1597849428022-92605a5e5309?auto=format&fit=crop&w=700&q=80" alt="Porsche 911 in garage"><div class="g-cap">Automotive &middot; Sedan Package</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1646531839801-7d0010d7513a?auto=format&fit=crop&w=700&q=80" alt="Truck in garage"><div class="g-cap">Automotive &middot; Truck &amp; SUV</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=700&q=80" alt="Modern residential home"><div class="g-cap">Residential &middot; Full Home</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1557034442-febf1d9f87b3?auto=format&fit=crop&w=700&q=80" alt="Tall glass office building"><div class="g-cap">Commercial &middot; Office Tower</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1619795080853-88b800fc4339?auto=format&fit=crop&w=700&q=80" alt="BMW coupe in garage"><div class="g-cap">Automotive &middot; Coupe Package</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Modern concrete house"><div class="g-cap">Residential &middot; Window Wall</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow reveal">Testimonials</div>
+    <div class="section-head reveal">
+      <h2>What Central Arkansas is saying.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">Steven showed up on time, tinted my truck in the driveway while I worked from home, and the ceramic film cut the cab temperature down instantly. Clean lines, zero bubbles.</p>
+        <div class="testi-who"><div class="testi-badge">MR</div><div><div class="name">Marcus R.</div><div class="svc">Automotive · F-150</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">We had the west-facing windows on our sunroom tinted and it's a completely different room now — same light, way less heat, and the glare off the TV is finally gone.</p>
+        <div class="testi-who"><div class="testi-badge">JK</div><div><div class="name">Jenna K.</div><div class="svc">Residential · Sunroom</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="quote">Booked Apex for our storefront glass and they worked after hours so we never closed. Front of the building looks sharp and the AC bill dropped the next month.</p>
+        <div class="testi-who"><div class="testi-badge">DP</div><div><div class="name">Dana P.</div><div class="svc">Commercial · Storefront</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area-sec">
+  <div class="wrap">
+    <div class="area-grid">
+      <div class="reveal">
+        <div class="eyebrow">Service Area</div>
+        <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin-bottom:20px;">Mobile across Central Arkansas.</h2>
+        <p style="color:var(--silver);line-height:1.7;font-size:1.02rem;max-width:48ch;">Based out of the 501, we run routes daily through the Little Rock metro and surrounding counties. Don't see your town? Call and ask — we're expanding routes every quarter.</p>
+        <div class="area-list">
+          <span class="area-chip">Little Rock</span><span class="area-chip">North Little Rock</span><span class="area-chip">Conway</span>
+          <span class="area-chip">Benton</span><span class="area-chip">Bryant</span><span class="area-chip">Cabot</span><span class="area-chip">Maumelle</span><span class="area-chip">Sherwood</span>
+        </div>
+      </div>
+      <div class="radar-wrap reveal reveal-d1">
+        <svg viewBox="0 0 300 300" fill="none">
+          <circle cx="150" cy="150" r="130" stroke="var(--line)"/>
+          <circle cx="150" cy="150" r="90" stroke="var(--line)"/>
+          <circle cx="150" cy="150" r="50" stroke="var(--line)"/>
+          <line x1="20" y1="150" x2="280" y2="150" stroke="var(--line)"/>
+          <line x1="150" y1="20" x2="150" y2="280" stroke="var(--line)"/>
+          <g class="radar-sweep"><path d="M150 150 L150 20 A130 130 0 0 1 244 61 Z" fill="url(#sweepGrad)"/></g>
+          <defs><linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22b6ff" stop-opacity="0.5"/><stop offset="100%" stop-color="#22b6ff" stop-opacity="0"/></linearGradient></defs>
+          <circle cx="150" cy="150" r="6" fill="#0072ff"/>
+          <circle cx="110" cy="110" r="4" fill="#e7ecf1"/>
+          <circle cx="190" cy="120" r="4" fill="#e7ecf1"/>
+          <circle cx="170" cy="200" r="4" fill="#e7ecf1"/>
+          <circle cx="100" cy="190" r="4" fill="#e7ecf1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="wrap" style="max-width:900px;">
+    <div class="eyebrow reveal">FAQ</div>
+    <div class="section-head reveal" style="margin-bottom:36px;">
+      <h2>Common questions.</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item open">
+        <button class="faq-q">How long does mobile installation take? <span class="plus"></span></button>
+        <div class="faq-a"><p>Most vehicles take 1–2 hours depending on the package. Full residential jobs typically run half a day; commercial storefronts are quoted per square foot of glass.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a warranty on the film? <span class="plus"></span></button>
+        <div class="faq-a"><p>Yes — every install is backed by a manufacturer warranty against bubbling, peeling, and fading for as long as you own the vehicle, home, or building.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What shades are legal for my vehicle? <span class="plus"></span></button>
+        <div class="faq-a"><p>We only install DOT-compliant film for Arkansas, and we'll walk you through your legal options for front, rear, and windshield during your quote.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to be home during install? <span class="plus"></span></button>
+        <div class="faq-a"><p>No — many customers leave the vehicle in the driveway or leave building access instructions. We'll text you before and after the job.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How soon can I roll my windows down after?</button>
+        <div class="faq-a"><p>We recommend waiting 3–5 days before rolling tinted windows down to let the film fully cure to the glass.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section class="quote-sec" id="quote">
+  <div class="wrap">
+    <div class="quote-grid">
+      <div class="quote-copy reveal">
+        <div class="eyebrow">Get a Free Quote</div>
+        <h2>Tell us what you're tinting.</h2>
+        <p>Send a few details and we'll follow up with pricing and the next available mobile slot in your area — usually within one business day.</p>
+        <div class="quote-perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><p>No obligation, no pressure pricing</p></div>
+        <div class="quote-perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><p>We come to your home, office, or driveway</p></div>
+        <div class="quote-perk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><p>Or just call it in: <a href="tel:5012469885" style="color:var(--blue);font-weight:600;">501-246-9885</a></p></div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="form-card" id="formCard">
+          <form id="quoteForm">
+            <div class="field-row">
+              <div class="field"><label>Full Name</label><input type="text" required placeholder="Jane Smith"></div>
+              <div class="field"><label>Phone</label><input type="tel" required placeholder="(501) 000-0000"></div>
+            </div>
+            <div class="field"><label>Service Type</label>
+              <select required>
+                <option value="">Select one</option>
+                <option>Automotive</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+              </select>
+            </div>
+            <div class="field"><label>City</label><input type="text" placeholder="Little Rock, AR"></div>
+            <div class="field"><label>Details</label><textarea rows="3" placeholder="Vehicle make/model, number of windows, or project details..."></textarea></div>
+            <button type="submit" class="btn btn-primary form-submit magnetic">Request Your Free Quote</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <h4>Quote request received.</h4>
+            <p>We'll reach out shortly — or call 501-246-9885 to speak with us now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-bg" style="background-image:url('https://images.unsplash.com/photo-1613214150132-9606e332d68e?auto=format&fit=crop&w=2200&q=80');"></div>
+  <div class="final-inner">
+    <div class="eyebrow reveal">Apex Advanced Mobile Tinting</div>
+    <h2 class="reveal">Ready to Upgrade Your View?</h2>
+    <p class="reveal reveal-d1">Automotive, residential, or commercial — book a mobile install and get precision tinting without ever leaving home.</p>
+    <div class="final-ctas reveal reveal-d2">
+      <a href="#quote" class="btn btn-primary magnetic">Request Your Free Quote</a>
+      <a href="tel:5012469885" class="btn btn-ghost magnetic">Call 501-246-9885</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <div class="lt">APEX ADVANCED<span>Mobile Tinting LLC</span></div>
+        </div>
+        <p class="foot-desc">Mobile window tinting for vehicles, homes, and businesses across Central Arkansas. Owned and operated by Steven Harter.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h6>Services</h6>
+        <a href="#automotive">Automotive Tinting</a>
+        <a href="#residential">Residential Tinting</a>
+        <a href="#commercial">Commercial Tinting</a>
+      </div>
+      <div class="foot-col">
+        <h6>Company</h6>
+        <a href="#gallery">Gallery</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quote">Free Quote</a>
+      </div>
+      <div class="foot-col">
+        <h6>Contact</h6>
+        <a href="tel:5012469885">501-246-9885</a>
+        <p>Steven Harter, Owner/Operator</p>
+        <p>Mobile &middot; Central Arkansas</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Apex Advanced Mobile Tinting. All rights reserved.</span>
+      <span>Designed by Peter Fernandez</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* nav scroll state */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY > 40); }, {passive:true});
+
+/* mobile menu */
+const burger = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', ()=>{
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+
+/* reveal on scroll */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target);} });
+},{threshold:0.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* number counters */
+const counted = new WeakSet();
+const cio = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && !counted.has(e.target)){
+      counted.add(e.target);
+      const el = e.target;
+      const target = parseInt(el.dataset.count,10);
+      const dur = 1400;
+      const start = performance.now();
+      function step(t){
+        const p = Math.min(1,(t-start)/dur);
+        const eased = 1 - Math.pow(1-p,3);
+        el.textContent = Math.round(eased*target).toLocaleString();
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+  });
+},{threshold:0.4});
+document.querySelectorAll('.stat .num').forEach(el=>cio.observe(el));
+
+/* magnetic buttons */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove', (e)=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.18}px, ${y*0.28}px)`;
+  });
+  btn.addEventListener('mouseleave', ()=>{ btn.style.transform = 'translate(0,0)'; });
+});
+
+/* tint line slider */
+const tlFrame = document.getElementById('tlFrame');
+const tlBeforeWrap = document.getElementById('tlBeforeWrap');
+const tlHandle = document.getElementById('tlHandle');
+const tlVlt = document.getElementById('tlVlt');
+function setTl(pct){
+  pct = Math.max(4, Math.min(96, pct));
+  tlBeforeWrap.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+  tlHandle.style.left = pct + '%';
+  const vlt = Math.round(5 + (pct/100)*65);
+  tlVlt.textContent = 'VLT ' + vlt + '%';
+}
+setTl(50);
+let tlDragging = false;
+function tlPosFromEvent(e){
+  const r = tlFrame.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  return ((clientX - r.left) / r.width) * 100;
+}
+tlFrame.addEventListener('mousedown', (e)=>{ tlDragging = true; setTl(tlPosFromEvent(e)); });
+window.addEventListener('mousemove', (e)=>{ if(tlDragging) setTl(tlPosFromEvent(e)); });
+window.addEventListener('mouseup', ()=> tlDragging = false);
+tlFrame.addEventListener('touchstart', (e)=>{ tlDragging = true; setTl(tlPosFromEvent(e)); });
+tlFrame.addEventListener('touchmove', (e)=>{ if(tlDragging){ setTl(tlPosFromEvent(e)); e.preventDefault(); } }, {passive:false});
+tlFrame.addEventListener('touchend', ()=> tlDragging = false);
+
+/* choose your tint */
+const shadeData = {
+  70: {bg:'rgba(180,205,225,0.28)', desc:'70% VLT — a light, factory-style tint. Subtle UV and heat protection while keeping glass nearly clear.'},
+  50: {bg:'rgba(140,170,195,0.42)', desc:'50% VLT — a balanced daily-driver shade. Noticeably cooler cabin with glass that still reads clear from outside.'},
+  35: {bg:'rgba(90,115,140,0.58)', desc:'35% VLT — the most popular automotive shade. Strong heat and glare control with a clean, finished look.'},
+  20: {bg:'rgba(45,60,75,0.72)', desc:'20% VLT — a deep, aggressive tint for maximum privacy and heat rejection. Check local legal limits before choosing.'},
+  5:  {bg:'rgba(10,14,18,0.86)', desc:'5% VLT — "limo tint." Near-total privacy, typically reserved for rear windows only depending on state law.'}
+};
+const paneGlass = document.getElementById('paneGlass');
+const paneVlt = document.getElementById('paneVlt');
+const shadeDesc = document.getElementById('shadeDesc');
+document.querySelectorAll('.shade-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.shade-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.vlt;
+    const d = shadeData[v];
+    paneGlass.style.background = d.bg;
+    paneGlass.style.backdropFilter = 'blur(' + (v/25) + 'px)';
+    paneVlt.textContent = v + '% VLT';
+    shadeDesc.textContent = d.desc;
+  });
+});
+paneGlass.style.background = shadeData[70].bg;
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  if(item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{ i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+
+/* quote form */
+const quoteForm = document.getElementById('quoteForm');
+quoteForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  quoteForm.style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+});
+</script>
+</body>
+</html>
